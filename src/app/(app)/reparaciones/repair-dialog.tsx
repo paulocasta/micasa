@@ -121,10 +121,11 @@ function RepairForm({ repair, markDone, onDone }: { repair?: RepairView; markDon
         {status === "DONE" ? (
           <>
             <Field label="Fecha" htmlFor={`${id}-date`}>
-              <Input id={`${id}-date`} name="date" type="date" required defaultValue={repair?.date || todayInput()} />
+              <Input key="date-done" id={`${id}-date`} name="date" type="date" required defaultValue={repair?.date || todayInput()} />
             </Field>
             <Field label={inInstallments ? "Valor de cada cuota" : "Costo"} htmlFor={`${id}-cost`}>
               <MoneyInput
+                key="cost"
                 id={`${id}-cost`}
                 name="cost"
                 required
@@ -147,10 +148,10 @@ function RepairForm({ repair, markDone, onDone }: { repair?: RepairView; markDon
         ) : (
           <>
             <Field label="Fecha prevista" htmlFor={`${id}-date`} hint="Opcional.">
-              <Input id={`${id}-date`} name="date" type="date" defaultValue={repair?.date} />
+              <Input key="date-pending" id={`${id}-date`} name="date" type="date" defaultValue={repair?.date} />
             </Field>
             <Field label="Costo estimado" htmlFor={`${id}-est`} hint="Opcional.">
-              <MoneyInput id={`${id}-est`} name="estimatedCost" defaultValue={centsToInput(repair?.estimatedCost)} />
+              <MoneyInput key="estimatedCost" id={`${id}-est`} name="estimatedCost" defaultValue={centsToInput(repair?.estimatedCost)} />
             </Field>
           </>
         )}
