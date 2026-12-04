@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { EXPENSE_CATEGORIES } from "@/lib/constants";
 import { db } from "@/lib/db";
-import { formatDate, localParts, toDateInput, yearRange } from "@/lib/dates";
+import { formatDate, localParts, MONTHS, monthRange, toDateInput, yearRange } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { deleteExpense } from "@/server/expense-actions";
 import { ExpenseDialog, type ExpenseView } from "./expense-dialog";
@@ -20,21 +20,23 @@ export default async function GastosPage({ searchParams }: PageProps<"/gastos">)
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const categoria = one("categoria") ?? "todas";
   const anio = one("anio") ?? String(localParts(new Date()).year);
+  const mes = MONTHS[Number(one("mes")) - 1] ? Number(one("mes")) : null;
 
-  const range = anio !== "todos" ? yearRange(Number(anio)) : null;
-  const [expenses, all] = await Promise.all([
-    db.expense.findMany({
-      where: {
-        ...(categoria !== "todas" ? { category: categoria } : {}),
-        ...(range ? { date: { gte: range.start, lt: range.end } } : {}),
-      },
-      orderBy: [{ date: "desc" }, { createdAt: "desc" }],
-    }),
-    db.expense.findMany({ select: { date: true } }),
-  ]);
-
+  const all = await db.expense.findMany({ select: { date: true } });
   const years = new Set([localParts(new Date()).year]);
   for (const e of all) years.add(localParts(e.date).year);
+
+  // Con "Todos los años" y un mes elegido, se busca ese mes en cada año.
+  const filterYears = anio === "todos" ? [...years] : [Number(anio)];
+  const ranges =
+    anio === "todos" && !mes ? null : filterYears.map((y) => (mes ? monthRange(y, mes) : yearRange(y)));
+  const expenses = await db.expense.findMany({
+    where: {
+      ...(categoria !== "todas" ? { category: categoria } : {}),
+      ...(ranges ? { OR: ranges.map((r) => ({ date: { gte: r.start, lt: r.end } })) } : {}),
+    },
+    orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+  });
   const total = expenses.reduce((s, e) => s + e.amount, 0);
 
   const toView = (e: (typeof expenses)[number]): ExpenseView => ({
@@ -78,6 +80,15 @@ export default async function GastosPage({ searchParams }: PageProps<"/gastos">)
                 options: [
                   { value: "todos", label: "Todos los años" },
                   ...[...years].sort((a, b) => b - a).map((y) => ({ value: String(y), label: String(y) })),
+                ],
+              },
+              {
+                name: "mes",
+                label: "Mes",
+                value: mes ? String(mes) : "todos",
+                options: [
+                  { value: "todos", label: "Todos los meses" },
+                  ...MONTHS.map((m, i) => ({ value: String(i + 1), label: m })),
                 ],
               },
             ]}
