@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, PackagePlusIcon, Trash2Icon } from "lucide-react";
+import { ArrowLeftIcon, Trash2Icon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -61,21 +61,17 @@ export default async function ItemPage({ params }: PageProps<"/despensa/[id]">) 
               categories={categoryOptions}
               items={[{ id: item.id, name: item.name, brand: item.brand, unit: item.unit, quantity: item.quantity }]}
               defaultItemId={item.id}
-              trigger={
-                <Button>
-                  <PackagePlusIcon aria-hidden /> Registrar compra
-                </Button>
-              }
             />
             <ConfirmAction
               title={`¿Eliminar ${item.name}?`}
               description="Se borra el artículo y todo su historial, incluidos los gastos registrados."
               action={deleteItem.bind(null, item.id)}
               redirectTo="/despensa"
+              triggerProps={{ variant: "destructive" }}
               trigger={
-                <Button variant="destructive">
+                <>
                   <Trash2Icon aria-hidden /> Eliminar
-                </Button>
+                </>
               }
             />
           </>

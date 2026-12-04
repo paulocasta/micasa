@@ -5,7 +5,6 @@ import { ConfirmAction } from "@/components/app/confirm-action";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { UrlFilters } from "@/components/app/url-filters";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EXPENSE_CATEGORIES } from "@/lib/constants";
 import { db } from "@/lib/db";
@@ -127,11 +126,8 @@ export default async function GastosPage({ searchParams }: PageProps<"/gastos">)
                         }
                       : {})}
                     action={deleteExpense.bind(null, e.id, false)}
-                    trigger={
-                      <Button variant="ghost" size="icon" aria-label={`Eliminar ${e.description}`}>
-                        <Trash2Icon aria-hidden />
-                      </Button>
-                    }
+                    triggerProps={{ variant: "ghost", size: "icon", "aria-label": `Eliminar ${e.description}` }}
+                    trigger={<Trash2Icon aria-hidden />}
                   />
                 </div>
               </article>

@@ -475,11 +475,8 @@ export function RecurringActions({ rt }: { rt: RecurringView }) {
         title={`¿Eliminar ${rt.name}?`}
         description="Se borran las entradas pendientes desde este mes. Las pagadas se conservan."
         action={deleteRecurring.bind(null, rt.id)}
-        trigger={
-          <Button variant="ghost" size="icon" aria-label={`Eliminar ${rt.name}`}>
-            <Trash2Icon aria-hidden />
-          </Button>
-        }
+        triggerProps={{ variant: "ghost", size: "icon", "aria-label": `Eliminar ${rt.name}` }}
+        trigger={<Trash2Icon aria-hidden />}
       />
     </div>
   );

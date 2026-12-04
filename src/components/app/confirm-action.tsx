@@ -13,11 +13,13 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/server/action-result";
 import { runAction } from "./ui";
 
 export function ConfirmAction({
   trigger,
+  triggerProps,
   title,
   description,
   confirmLabel = "Eliminar",
@@ -27,7 +29,12 @@ export function ConfirmAction({
   altAction,
   altLabel,
 }: {
+  /**
+   * Contenido del botón. El <Button> se crea acá y no en la página: los elementos que
+   * vienen de un Server Component pueden llegar como referencias lazy y romper `asChild`.
+   */
   trigger: React.ReactNode;
+  triggerProps?: Pick<React.ComponentProps<typeof Button>, "variant" | "size" | "aria-label">;
   title: string;
   description?: string;
   confirmLabel?: string;
@@ -42,7 +49,9 @@ export function ConfirmAction({
   const router = useRouter();
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
+      <AlertDialogTrigger asChild>
+        <Button {...triggerProps}>{trigger}</Button>
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>

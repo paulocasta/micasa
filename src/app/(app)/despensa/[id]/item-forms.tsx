@@ -4,7 +4,6 @@ import { Trash2Icon } from "lucide-react";
 import { useActionState, useId, useRef, useState } from "react";
 import { ConfirmAction } from "@/components/app/confirm-action";
 import { Field, FormError, NativeSelect, SubmitButton, useActionFeedback } from "@/components/app/ui";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { UNITS } from "@/lib/constants";
@@ -109,11 +108,8 @@ export function MovementDelete({ id }: { id: number }) {
       title="¿Eliminar movimiento?"
       description="Se revierte el cambio de stock y, si era una compra, deja de contar como gasto."
       action={deleteMovement.bind(null, id)}
-      trigger={
-        <Button variant="ghost" size="icon-sm" aria-label="Eliminar movimiento">
-          <Trash2Icon aria-hidden />
-        </Button>
-      }
+      triggerProps={{ variant: "ghost", size: "icon-sm", "aria-label": "Eliminar movimiento" }}
+      trigger={<Trash2Icon aria-hidden />}
     />
   );
 }

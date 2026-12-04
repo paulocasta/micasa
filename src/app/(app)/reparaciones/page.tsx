@@ -5,7 +5,6 @@ import { ConfirmAction } from "@/components/app/confirm-action";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
 import { UrlFilters } from "@/components/app/url-filters";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { db } from "@/lib/db";
 import { formatDate, localParts, periodLabel, periodOf, toDateInput, yearRange } from "@/lib/dates";
@@ -129,11 +128,8 @@ export default async function ReparacionesPage({ searchParams }: PageProps<"/rep
                   <ConfirmAction
                     title={`¿Eliminar "${r.title}"?`}
                     action={deleteRepair.bind(null, r.id)}
-                    trigger={
-                      <Button variant="ghost" size="icon" aria-label={`Eliminar ${r.title}`}>
-                        <Trash2Icon aria-hidden />
-                      </Button>
-                    }
+                    triggerProps={{ variant: "ghost", size: "icon", "aria-label": `Eliminar ${r.title}` }}
+                    trigger={<Trash2Icon aria-hidden />}
                   />
                 </div>
               </article>

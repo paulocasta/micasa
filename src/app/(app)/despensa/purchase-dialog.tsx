@@ -27,13 +27,11 @@ export function PurchaseDialog({
   items,
   defaultItemId,
   defaultCategoryId,
-  trigger,
 }: {
   categories: CategoryOption[];
   items: ItemOption[];
   defaultItemId?: number;
   defaultCategoryId?: number;
-  trigger?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
@@ -46,11 +44,9 @@ export function PurchaseDialog({
       }}
     >
       <DialogTrigger asChild>
-        {trigger ?? (
-          <Button>
-            <PackagePlusIcon aria-hidden /> Registrar compra
-          </Button>
-        )}
+        <Button>
+          <PackagePlusIcon aria-hidden /> Registrar compra
+        </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { ConfirmAction } from "@/components/app/confirm-action";
 import { EmptyState, PageHeader } from "@/components/app/page-header";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { db } from "@/lib/db";
 import { formatDate } from "@/lib/dates";
@@ -44,21 +43,19 @@ export default async function ComprasPage() {
                   confirmLabel="Comprado"
                   variant="default"
                   action={completeShoppingItem.bind(null, i.id)}
+                  triggerProps={{ size: "sm", variant: "secondary" }}
                   trigger={
-                    <Button size="sm" variant="secondary">
+                    <>
                       <CheckIcon aria-hidden /> Comprado
-                    </Button>
+                    </>
                   }
                 />
                 <ShoppingDialog item={{ id: i.id, name: i.name, notes: i.notes ?? "" }} />
                 <ConfirmAction
                   title={`¿Eliminar "${i.name}"?`}
                   action={deleteShoppingItem.bind(null, i.id)}
-                  trigger={
-                    <Button variant="ghost" size="icon" aria-label={`Eliminar ${i.name}`}>
-                      <Trash2Icon aria-hidden />
-                    </Button>
-                  }
+                  triggerProps={{ variant: "ghost", size: "icon", "aria-label": `Eliminar ${i.name}` }}
+                  trigger={<Trash2Icon aria-hidden />}
                 />
               </div>
             </article>
