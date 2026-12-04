@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("next/headers", () => ({ cookies: vi.fn() }));
@@ -53,6 +53,14 @@ describe("despensa", () => {
 });
 
 describe("impuestos recurrentes", () => {
+  // Las entradas generadas dependen del mes actual: se fija la fecha (solo Date, no los timers).
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"], now: localDate(2026, 10, 20) });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("crear recurrente manual genera hasta diciembre y es idempotente", async () => {
     await createRecurring(null, form({ name: "Luz EPE", mode: "MANUAL", dueDay: "15", startPeriod: "2026-10" }));
     const taxes = await db.tax.findMany({ orderBy: { period: "asc" } });
